@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Uma lista de tarefas simples, responsiva e com salvamento automático."
+    />
+    <title>Foco — Lista de tarefas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="cabecalho">
+        <div>
+          <p class="etiqueta">MEU DIA</p>
+          <h1>Organize. Faça. <span>Respire.</span></h1>
+          <p id="data-atual" class="data"></p>
+        </div>
+
+        <div class="progresso" aria-label="Progresso das tarefas">
+          <strong id="porcentagem">0%</strong>
+          <span>concluído</span>
+        </div>
+      </header>
+
+      <section class="painel" aria-labelledby="titulo-lista">
+        <form id="form-tarefa" class="formulario">
+          <label class="sr-only" for="tarefa">Nova tarefa</label>
+          <input
+            id="tarefa"
+            name="tarefa"
+            type="text"
+            placeholder="O que precisa ser feito?"
+            maxlength="100"
+            autocomplete="off"
+          />
+          <button type="submit" class="botao-adicionar" aria-label="Adicionar tarefa">
+            <span aria-hidden="true">+</span>
+            Adicionar
+          </button>
+        </form>
+
+        <div class="barra-lista">
+          <div>
+            <h2 id="titulo-lista">Suas tarefas</h2>
+            <p id="resumo">Nenhuma tarefa por enquanto</p>
+          </div>
+
+          <div class="filtros" aria-label="Filtrar tarefas">
+            <button class="filtro ativo" type="button" data-filtro="todas">Todas</button>
+            <button class="filtro" type="button" data-filtro="pendentes">Pendentes</button>
+            <button class="filtro" type="button" data-filtro="concluidas">Feitas</button>
+          </div>
+        </div>
+
+        <ul id="lista" class="lista" aria-live="polite"></ul>
+
+        <div id="estado-vazio" class="estado-vazio">
+          <div class="icone-vazio" aria-hidden="true">✓</div>
+          <h3>Tudo tranquilo por aqui</h3>
+          <p>Adicione uma tarefa e dê o primeiro passo.</p>
+        </div>
+
+        <footer class="rodape-lista">
+          <span id="contador-pendentes">0 tarefas pendentes</span>
+          <button id="limpar-concluidas" type="button">Limpar concluídas</button>
+        </footer>
+      </section>
+
+      <p class="mensagem-final">Um passo de cada vez já é progresso.</p>
+    </main>
+
+    <template id="modelo-tarefa">
+      <li class="item-tarefa">
+        <button class="marcar" type="button" aria-label="Marcar como concluída">
+          <span aria-hidden="true">✓</span>
+        </button>
+        <p class="texto-tarefa"></p>
+        <button class="excluir" type="button" aria-label="Excluir tarefa">
+          <span aria-hidden="true">×</span>
+        </button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
