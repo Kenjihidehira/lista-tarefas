@@ -1,0 +1,24 @@
+:root { color-scheme: light; }
+body { background: #f2f2ee; color: #151515; font-family: Arial, Helvetica, sans-serif; }
+.app { max-width: 820px; padding: 48px 20px 64px; }
+.cabecalho { align-items: end; border-top: 10px solid #151515; border-bottom: 2px solid #151515; padding: 24px 0; }
+.cabecalho h1 { color: #151515; font-family: Impact, "Arial Narrow", sans-serif; font-size: clamp(48px, 9vw, 92px); line-height: .88; text-transform: uppercase; }
+.cabecalho h1 span { color: #d13d32; }
+.etiqueta { color: #d13d32; font-family: Consolas, monospace; }
+.progresso { border-radius: 0; border-left: 2px solid #151515; background: transparent; }
+.progresso strong { color: #151515; font-family: Impact, sans-serif; }
+.painel { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.formulario { border-bottom: 2px solid #151515; padding: 0 0 22px; }
+.formulario input { border-radius: 0; border: 2px solid #151515; background: #fff; }
+.botao-adicionar { border-radius: 0; border: 2px solid #151515; background: #d13d32; color: #fff; box-shadow: 4px 4px 0 #151515; }
+.barra-lista { border-bottom: 1px solid #777; }
+.barra-lista h2 { font-family: Georgia, serif; font-weight: 500; }
+.filtro { border-radius: 0; border: 1px solid #777; background: transparent; color: #151515; }
+.filtro.ativo { background: #151515; color: #fff; }
+.lista { border-top: 1px solid #aaa; }
+.item-tarefa { border: 0; border-bottom: 1px solid #aaa; border-radius: 0; background: transparent; box-shadow: none; }
+.marcar { border-radius: 50%; border: 2px solid #151515; }
+.excluir { border-radius: 0; }
+.rodape-lista { border-top: 2px solid #151515; }
+.mensagem-final { color: #666; font-family: Georgia, serif; font-style: italic; }
+@media (max-width: 560px) { .app { padding: 28px 12px 46px; } .cabecalho { align-items: flex-start; } .formulario { grid-template-columns: 1fr; } }
